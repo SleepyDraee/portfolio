@@ -1,0 +1,20 @@
+{% extends "base.html" %}
+{% block title %}Remove {{ spec.label }}{% endblock %}
+{% block content %}
+<main>
+  <section class="detail-page">
+    <div class="detail narrow">
+      <h1>Remove {{ spec.label }}?</h1>
+      <hr class="rule" />
+      <p>“{{ name }}” will be removed from the site. This can’t be undone.</p>
+      <form method="post">
+        <input type="hidden" name="_csrf" value="{{ csrf_token() }}" />
+        <div class="btns">
+          <button class="btn" type="submit">Remove {{ spec.label }}</button>
+          <a class="btn ghost" href="{{ cancel }}">Keep it</a>
+        </div>
+      </form>
+    </div>
+  </section>
+</main>
+{% endblock %}

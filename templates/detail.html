@@ -1,0 +1,38 @@
+{% extends "base.html" %}
+{% from "_macros.html" import tools with context %}
+{% block title %}{{ item.title }} – {{ d.profile.first_name }} {{ d.profile.last_name }}{% endblock %}
+{% block content %}
+<main>
+  <section class="detail-page">
+    <article class="detail">
+      <a class="back" href="{{ back }}">Back</a>
+      <h1>{{ item.title }}</h1>
+      <hr class="rule" />
+      {% if kind == 'projects' and item.role %}<p class="project-role">Role: {{ item.role }}</p>{% endif %}
+      <p>{{ item.detail if kind == 'certificates' else (item.detail or item.blurb) }}</p>
+      {% if item.img %}
+        {% if kind == 'certificates' %}
+          {% if item.img.lower().endswith('.pdf') %}
+          <iframe class="certificate-pdf" src="{{ url_for('static', filename=item.img) }}" title="Certificate: {{ item.title }}">
+            <a href="{{ url_for('static', filename=item.img) }}">Open certificate PDF</a>
+          </iframe>
+          {% else %}
+          <img class="detail-img" src="{{ url_for('static', filename=item.img) }}" alt="Certificate: {{ item.title }}" />
+          {% endif %}
+        {% else %}
+        <img class="detail-img" src="{{ url_for('static', filename=item.img) }}" alt="Screenshot of {{ item.title }}" />
+        {% endif %}
+      {% endif %}
+      {% if item.tags %}<div class="tags">{% for t in item.tags %}<span>{{ t }}</span>{% endfor %}</div>{% endif %}
+      <div class="btns">
+        {% if kind == 'certificates' and item.img %}
+        <a class="btn" href="{{ url_for('static', filename=item.img) }}" target="_blank" rel="noopener noreferrer">Open full-size certificate</a>
+        {% endif %}
+        {% if item.url %}<a class="btn" href="{{ item.url }}" target="_blank" rel="noopener noreferrer">Open live project</a>{% endif %}
+        {% if item.repo %}<a class="btn ghost" href="{{ item.repo }}" target="_blank" rel="noopener noreferrer">View code</a>{% endif %}
+      </div>
+      {{ tools(kind, item) }}
+    </article>
+  </section>
+</main>
+{% endblock %}

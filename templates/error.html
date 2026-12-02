@@ -1,0 +1,14 @@
+{% extends "base.html" %}
+{% block title %}{{ code }}{% endblock %}
+{% block content %}
+<main>
+  <section class="detail-page">
+    <div class="detail narrow">
+      <h1>{{ code }}</h1>
+      <hr class="rule" />
+      <p>{{ msg }}</p>
+      <div class="btns"><a class="btn" href="{{ url_for('index') }}">Back to home</a></div>
+    </div>
+  </section>
+</main>
+{% endblock %}

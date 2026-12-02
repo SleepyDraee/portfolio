@@ -1,0 +1,55 @@
+{% extends "base.html" %}
+{% block title %}{{ title }}{% endblock %}
+{% block content %}
+<main>
+  <section class="detail-page">
+    <div class="detail">
+      <a class="back" href="{{ cancel }}">Cancel</a>
+      <h1>{{ title }}</h1>
+      <hr class="rule" />
+      <form method="post" enctype="multipart/form-data">
+        <input type="hidden" name="_csrf" value="{{ csrf_token() }}" />
+        {% for f in spec.fields %}
+        {% set val = item.get(f.name, '') %}
+        <label for="f-{{ f.name }}">{{ f.label }}{% if f.required %} *{% endif %}</label>
+        {% if f.type == 'textarea' %}
+          <textarea id="f-{{ f.name }}" name="{{ f.name }}" maxlength="2000"{% if f.required %} required{% endif %}>{{ val }}</textarea>
+        {% elif f.type == 'image' or f.type == 'certificate_file' %}
+          {% if val %}
+            {% if f.type == 'certificate_file' and val.lower().endswith('.pdf') %}
+              <a href="{{ url_for('static', filename=val) }}" target="_blank" rel="noopener noreferrer">Open current PDF</a>
+            {% else %}
+              <img class="thumb" src="{{ url_for('static', filename=val) }}" alt="Current image" />
+            {% endif %}
+          {% endif %}
+          <input id="f-{{ f.name }}" type="file" name="{{ f.name }}"{% if f.type == 'certificate_file' %} accept="image/png,image/jpeg,image/webp,image/gif,application/pdf"{% else %} accept="image/png,image/jpeg,image/webp,image/gif"{% endif %} />
+          <div class="hint">{% if f.type == 'certificate_file' %}PNG, JPG, WEBP, GIF or PDF, up to 6 MB.{% else %}PNG, JPG, WEBP or GIF, up to 6 MB.{% endif %}{% if val %} Leave empty to keep the current file.{% endif %}</div>
+        {% elif f.type == 'select' %}
+          <select id="f-{{ f.name }}" name="{{ f.name }}"{% if f.required %} required{% endif %}>
+            <option value="" disabled{% if not val %} selected{% endif %}>Choose an option</option>
+            {% for choice in f.choices %}
+            <option value="{{ choice }}"{% if val == choice %} selected{% endif %}>{{ choice }}</option>
+            {% endfor %}
+          </select>
+        {% elif f.type == 'range' %}
+          {% set v = val if val != '' else 50 %}
+          <div class="range-row">
+            <input id="f-{{ f.name }}" type="range" name="{{ f.name }}" min="0" max="100" step="5" value="{{ v }}" />
+            <input type="number" name="{{ f.name }}_num" min="0" max="100" value="{{ v }}" aria-label="{{ f.label }} as a number" />
+          </div>
+          <div class="hint">Drag the slider or type an exact number.</div>
+        {% elif f.type == 'tags' %}
+          <input id="f-{{ f.name }}" name="{{ f.name }}" value="{{ (val or [])|join(', ') }}" />
+        {% else %}
+          <input id="f-{{ f.name }}" type="{{ f.type }}" name="{{ f.name }}" value="{{ val }}" maxlength="300"{% if f.required %} required{% endif %} />
+        {% endif %}
+        {% endfor %}
+        <div class="btns">
+          <button class="btn" type="submit">Save changes</button>
+          {% if delete_url %}<a class="btn ghost" href="{{ delete_url }}">Remove</a>{% endif %}
+        </div>
+      </form>
+    </div>
+  </section>
+</main>
+{% endblock %}

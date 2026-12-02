@@ -1,0 +1,61 @@
+<!doctype html>
+<html lang="en"{% if theme %} data-theme="{{ theme }}"{% endif %}>
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover" />
+    <title>{% block title %}{{ d.profile.first_name }} {{ d.profile.last_name }} – IT Student Portfolio{% endblock %}</title>
+    <meta name="description" content="Portfolio of {{ d.profile.full_name }}, Information Technology student." />
+    <link rel="preconnect" href="https://fonts.googleapis.com" />
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@500;700;800&family=Open+Sans:wght@400;600;700&display=swap" rel="stylesheet" />
+    {% for css in ["styles", "about", "projects", "certificates", "contact", "app"] %}
+    <link rel="stylesheet" href="{{ url_for('static', filename='css/' ~ css ~ '.css') }}" />
+    {% endfor %}
+  </head>
+  <body>
+    {% if is_admin %}
+    <div class="adminbar" role="region" aria-label="Admin tools">
+      <strong>Admin mode</strong>
+      <span>Every change is saved instantly.</span>
+      <a href="{{ url_for('messages') }}">Messages ({{ d.messages|length }})</a>
+      <a href="{{ url_for('account') }}">Account</a>
+      <form method="post" action="{{ url_for('logout') }}">
+        <input type="hidden" name="_csrf" value="{{ csrf_token() }}" />
+        <button type="submit">Log out</button>
+      </form>
+    </div>
+    {% endif %}
+    <header>
+      <a class="brand" href="{{ url_for('index', _anchor='home') }}">{{ d.profile.full_name }}</a>
+      <div class="tools">
+        <input type="checkbox" id="menu-toggle" class="menu-check" aria-label="Open menu" />
+        <nav id="nav" aria-label="Main">
+          <a href="{{ url_for('index', _anchor='home') }}">Home</a>
+          <a href="{{ url_for('index', _anchor='about') }}">About me</a>
+          <a href="{{ url_for('index', _anchor='certificates') }}">Skills &amp; Certificates</a>
+          <a href="{{ url_for('index', _anchor='projects') }}">Projects</a>
+          <a href="{{ url_for('index', _anchor='contact') }}">Contact</a>
+        </nav>
+        <form class="theme-form" method="post" action="{{ url_for('toggle_theme') }}">
+          <input type="hidden" name="_csrf" value="{{ csrf_token() }}" />
+          <button class="icon-btn" id="theme" type="submit" aria-label="Switch color theme" title="Switch color theme">◐</button>
+        </form>
+        <label class="icon-btn" id="menu-btn" for="menu-toggle" aria-hidden="true"><span></span></label>
+      </div>
+    </header>
+
+    {% with msgs = get_flashed_messages(with_categories=true) %}{% if msgs %}
+    <div class="flashes" role="status">
+      {% for cat, m in msgs %}<div class="flash {{ cat }}">{{ m }}</div>{% endfor %}
+    </div>
+    {% endif %}{% endwith %}
+
+    {% block content %}{% endblock %}
+
+    <footer>
+      © {{ year }} {{ d.profile.full_name }} ·
+      <a href="{{ url_for('index', _anchor='home') }}">Back to top</a>
+      {% if not is_admin %}· <a href="{{ url_for('login') }}">Admin</a>{% endif %}
+    </footer>
+  </body>
+</html>

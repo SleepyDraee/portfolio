@@ -1,0 +1,107 @@
+#certificates .head {
+  text-align: center;
+}
+#certificates .rule {
+  margin: 18px auto 14px;
+}
+#certificates .sub {
+  max-width: 42em;
+  margin: 0 auto 38px;
+}
+.skills-certificates-grid {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: clamp(20px, 3vw, 40px);
+  max-width: 1200px;
+  margin: 0 auto;
+}
+.skills-certificates-panel {
+  min-width: 0;
+  padding: clamp(20px, 3vw, 36px);
+  border: 2px solid var(--ink);
+  background: var(--bg2);
+}
+.panel-heading {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 12px;
+  margin-bottom: 24px;
+}
+.panel-heading h3 {
+  font-size: clamp(1.5rem, 3vw, 2rem);
+}
+.panel-heading .admin-tools {
+  margin: 0;
+}
+.skills-certificates-panel .skill-list {
+  max-width: none;
+}
+.skills-certificates-panel .skill-list li {
+  min-width: 0;
+}
+.skills-certificates-panel .skill-list .admin-tools {
+  margin: 6px 0 0;
+}
+.certificate-list {
+  display: grid;
+  gap: 12px;
+}
+.certificate-list-item {
+  min-width: 0;
+}
+.certificate-row {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 14px;
+  min-height: 64px;
+  padding: 14px 16px;
+  border-left: 4px solid var(--ink);
+  background: var(--bg);
+  font-weight: 700;
+  text-decoration: none;
+}
+.certificate-row:hover {
+  background: var(--nav);
+  color: var(--navink);
+}
+.certificate-row > span:first-child {
+  overflow-wrap: anywhere;
+}
+.certificate-row .more {
+  flex: none;
+  margin: 0;
+}
+.certificate-list-item > .admin-tools {
+  margin: 8px 0 0;
+}
+@media (max-width: 760px) {
+  .skills-certificates-grid {
+    grid-template-columns: 1fr;
+  }
+}
+.certificate-card img {
+  aspect-ratio: 3/4;
+  object-fit: contain;
+  background: #fff;
+}
+dialog.certificate-dialog {
+  width: min(900px, calc(100vw - 32px));
+}
+.certificate-preview {
+  width: 100%;
+  max-height: min(70vh, 760px);
+  object-fit: contain;
+  background: #fff;
+  margin: 16px 0;
+  border: 1px solid var(--ink);
+}
+.certificate-pdf {
+  display: block;
+  width: 100%;
+  height: min(75vh, 900px);
+  margin: 18px 0;
+  border: 2px solid var(--ink);
+  background: #fff;
+}

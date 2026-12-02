@@ -1,0 +1,9 @@
+{% macro tools(kind, item) %}{% if is_admin %}
+<div class="admin-tools">
+  <a class="abtn" href="{{ url_for('edit_item', kind=kind, item_id=item.id) }}">Edit</a>
+  <a class="abtn danger" href="{{ url_for('delete_item', kind=kind, item_id=item.id) }}">Remove</a>
+</div>{% endif %}{% endmacro %}
+
+{% macro add(kind, text) %}{% if is_admin %}
+<div class="admin-tools"><a class="abtn" href="{{ url_for('new_item', kind=kind) }}">+ {{ text }}</a></div>
+{% endif %}{% endmacro %}

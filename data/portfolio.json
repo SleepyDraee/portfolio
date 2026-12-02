@@ -1,0 +1,132 @@
+{
+  "profile": {
+    "first_name": "Andrae",
+    "last_name": "Andalleon",
+    "full_name": "Justin Paul Andrae Andalleon",
+    "tagline": "I’m an aspiring IT professional who enjoys solving problems and exploring new technologies. Technology enthusiast. Always learning, always growing.",
+    "intro": "I am currently a third-year Bachelor of Science in Information Technology (BSIT) student at FEU Cavite, with an academic background in STEM. My interest in technology began during my senior high school years and continued when I pursued Bachelor of Science in Electronics Engineering at De La Salle University–Dasmariñas (DLSU-D). However, after transferring schools to STI College Tagaytay, I decided to shift my academic path to Information Technology, where I could further explore my interests in technology and computing.\r\n\r\nThroughout my academic journey, I have developed a willingness to learn, adapt to new challenges, and improve my technical knowledge. I am interested in expanding my skills, gaining practical experience, and exploring opportunities that will help me grow both personally and professionally in the field of Information Technology.",
+    "photo": "img/profile.jpg"
+  },
+  "contact": {
+    "phone": "+63 977 774 3910",
+    "email": "dreimarinduque14@gmail.com",
+    "github": "https://github.com/SleepyDraee",
+    "linkedin": "https://www.linkedin.com/in/justin-paul-andrae-andalleon-a14229292"
+  },
+  "education": [
+    {
+      "id": "edu1",
+      "school": "Far Eastern University",
+      "meta": "BS Information Technology · 2024 – 2026"
+    },
+    {
+      "id": "edu2",
+      "school": "STI College Tagaytay",
+      "meta": "BS Information Technology · 2023 – 2024"
+    },
+    {
+      "id": "edu3",
+      "school": "De La Salle University – Dasmariñas",
+      "meta": "BS Electronics Engineering · 2023"
+    }
+  ],
+  "skills": [
+    {
+      "id": "sk1",
+      "name": "Java",
+      "level": 75
+    },
+    {
+      "id": "sk2",
+      "name": "HTML",
+      "level": 85
+    },
+    {
+      "id": "sk3",
+      "name": "CSS",
+      "level": 80
+    },
+    {
+      "id": "sk4",
+      "name": "C#",
+      "level": 60
+    },
+    {
+      "id": "sk5",
+      "name": "Python",
+      "level": 65
+    },
+    {
+      "id": "sk6",
+      "name": "TypeScript",
+      "level": 50
+    },
+    {
+      "id": "sk7",
+      "name": "Graphic Design",
+      "level": 80
+    }
+  ],
+  "experience": [
+    {
+      "id": "exp1",
+      "org": "CREOTEC Philippines Inc.",
+      "meta": "Work immersion",
+      "desc": "Led a team in testing code and gave constructive feedback to the coding and design team, helping deliver high-quality work and stronger collaboration."
+    },
+    {
+      "id": "exp2",
+      "org": "Farmer’s Table",
+      "meta": "Barista / Bartender, part-time · Sept 2024 – Jan 2025",
+      "desc": "Worked three months making coffee lattes and other beverages. Reference: Rhona Coronel (contact details available on request)."
+    }
+  ],
+  "certificates": [
+    {
+      "id": "cert1",
+      "title": "National Certificate III in Visual Graphic Design",
+      "detail": "TESDA National Certificate III in Visual Graphic Design.",
+      "img": "uploads/543295f7a1e2448098159bcb99659057.pdf"
+    },
+    {
+      "id": "cert2",
+      "title": "Resume",
+      "detail": "View my resume and professional background.",
+      "img": "uploads/8eba08bc3bb442cb8f65e07cb9328b05.pdf"
+    }
+  ],
+  "projects": [
+    {
+      "id": "proj1",
+      "title": "Adopt Me",
+      "role": "Full-Stack",
+      "blurb": "An adoptable-pet discovery experience for finding a new companion.",
+      "detail": "Adopt Me is a pet adoption website that helps visitors discover adoptable pets and view the information needed to choose a companion.",
+      "tags": [
+        "HTML",
+        "CSS",
+        "JavaScript",
+        "Web Development"
+      ],
+      "url": "https://sleepydraee.github.io/Adopt-me/",
+      "repo": "",
+      "img": "img/adopt-thumbnail.png"
+    },
+    {
+      "id": "proj2",
+      "title": "Online Resume",
+      "role": "Full-Stack",
+      "blurb": "A first version of my online resume, created as an activity to showcase my background and skills. I plan to keep improving and expanding it.",
+      "detail": "Created as an activity, this online resume presents my background and skills in a web format. I plan to continue refining its design and adding more details over time.",
+      "tags": [
+        "HTML",
+        "CSS",
+        "JavaScript"
+      ],
+      "url": "https://sleepydraee.github.io/Online-Resume/",
+      "repo": "",
+      "img": "img/online-resume.png"
+    }
+  ],
+  "messages": []
+}
